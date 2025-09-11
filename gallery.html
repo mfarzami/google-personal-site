@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitra Farzami</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <style>
+    /* Gallery-specific styles to fix image display */
+    #gallery-results {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 24px;
+      max-width: 1400px;
+    }
+    
+    #gallery-results .image-thumb {
+      width: auto;
+      height: auto;
+      max-width: 180px;
+      max-height: 180px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    #gallery-results .image-thumb:hover {
+      transform: scale(1.05);
+    }
+    
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+    
+    .lightbox-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 2001;
+    }
+    
+    .lightbox-close:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="results-page" class="visible" tabindex="-1">
+    <header class="results-header">
+      <div class="results-header-top">
+        <img src="media/graphics/GoogleLogo.png" alt="Google Logo" class="google-logo-img small">
+        <form id="results-search-form" autocomplete="off">
+          <input id="results-search-bar" type="text" value="Who is Mitra Farzami?" />
+          <div id="results-search-suggestions" class="hidden"></div>
+          <button id="results-search-btn" type="button">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="9" cy="9" r="7" stroke="#888" stroke-width="2" fill="none"/><line x1="14" y1="14" x2="19" y2="19" stroke="#888" stroke-width="2"/></svg>
+          </button>
+          <button id="results-lucky-btn" type="button">I'm Feeling Lucky</button>
+        </form>
+      </div>
+      <nav class="results-nav">
+        <a id="nav-web" href="https://mfarzami.github.io/web">Web</a>
+        <a id="nav-images" href="https://mfarzami.github.io/images">Images</a>
+        <a class="active" id="nav-gallery" href="https://mfarzami.github.io/gallery">Gallery</a>
+        <!--<a id="nav-maps" href="../maps/maps.html">Maps</a>-->
+      </nav>
+    </header>
+    <div class="results-main-container">
+        <div class="results-count">About 31 results (0.18 seconds)</div>
+        <main class="search-results visible" id="gallery-results">
+        <section class="image-result"><img src="media/posters/CLUBisa.jpg" alt="Club ISA Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/ilovecc.jpg" alt="I Love CC Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/stellamasqueradestory.jpg" alt="Stella Masquerade Story Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/strongisland.jpg" alt="Strong Island Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/knappposter1.jpg" alt="Knapp Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/hestheone.jpg" alt="He's The One Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/sexinthecity.jpg" alt="Sex in the City Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/mammamia.jpg" alt="Mamma Mia Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/formalposter.jpg" alt="Formal Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/allygrad.jpg" alt="Ally Graduation Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/grad.jpg" alt="Graduation Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/715PREGAME.jpg" alt="715 Pregame Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/assouline.jpg" alt="Assouline Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/landingstrip.jpg" alt="Landing Strip Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/mitra1.jpg" alt="Mitra Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/party1.jpg" alt="Party Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/sabs.jpg" alt="Sabs Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/dn.jpg" alt="DN Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/dgdevils.jpg" alt="DG Devils Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/mombday.jpg" alt="Mom Birthday Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/sadiebdayposter.jpg" alt="Sadie Birthday Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/logos/barlogo2.jpg" alt="Bar Logo 2" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/sadiegift.jpg" alt="Sadie Gift Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/logos/stellalogo1.jpg" alt="Stella Logo 1" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/miamistitz.jpg" alt="Miami Stitz Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/HOCOPOSTER.jpg" alt="Homecoming Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/kellyparker.jpg" alt="Kelly Parker Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/ally.jpg" alt="Ally Poster" class="image-thumb"></section>
+        <section class="image-result"><img src="media/posters/sumodnposter.jpg" alt="Sumo DN Poster" class="image-thumb"></section>
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+  </div>
+  
+  <script src="scripts/results-script.js"></script>
+  <script>
+    // Lightbox functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeBtn = document.querySelector('.lightbox-close');
+      const images = document.querySelectorAll('#gallery-results .image-thumb');
+      
+      // Open lightbox when image is clicked
+      images.forEach(img => {
+        img.addEventListener('click', function() {
+          lightbox.style.display = 'block';
+          lightboxImg.src = this.src;
+          lightboxImg.alt = this.alt;
+        });
+      });
+      
+      // Close lightbox when clicking the X or outside the image
+      closeBtn.addEventListener('click', function() {
+        lightbox.style.display = 'none';
+      });
+      
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) {
+          lightbox.style.display = 'none';
+        }
+      });
+      
+      // Close lightbox with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.style.display === 'block') {
+          lightbox.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

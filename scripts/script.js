@@ -4,14 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchBtn = document.getElementById('search-btn');
   const luckyBtn = document.getElementById('lucky-btn');
 
-  // Navigate to web.html
   function navigateToWeb() {
-    console.log('Navigating to web.html...');
-    // Simple direct navigation
     window.location.href = 'https://mfarzami.github.io/web';
   }
 
-  // Handle manual search
   function handleSearch(query) {
     navigateToWeb();
   }
@@ -29,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Animation logic
   function moveCursorTo(x, y, duration = 600) {
     return new Promise(resolve => {
       cursor.style.display = 'block';
@@ -62,18 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function runAnimation() {
     try {
-      // Start cursor off-screen
       cursor.style.position = 'absolute';
       cursor.style.left = '-40px';
       cursor.style.top = '60vh';
       cursor.style.display = 'block';
 
-      // Move to search bar
       const barPos = getCenterPos(searchBar);
       await moveCursorTo(barPos.x - 180, barPos.y - 10, 700);
       await moveCursorTo(barPos.x, barPos.y, 400);
       
-      // Simulate click and type
       cursor.classList.add('clicking');
       searchBar.focus();
       setTimeout(() => cursor.classList.remove('clicking'), 120);
@@ -82,36 +74,27 @@ document.addEventListener('DOMContentLoaded', () => {
       await typeText(searchBar, 'Who is Mitra Farzami?');
       await new Promise(r => setTimeout(r, 400));
       
-      // Move to search button
       const btnPos = getCenterPos(searchBtn);
       await moveCursorTo(btnPos.x, btnPos.y, 400);
       
-      // Simulate click
       cursor.classList.add('clicking');
       setTimeout(() => cursor.classList.remove('clicking'), 120);
       await new Promise(r => setTimeout(r, 200));
       
-      // Hide cursor and wait a bit before navigation
       cursor.style.display = 'none';
       await new Promise(r => setTimeout(r, 1000));
       
-      // Navigate to web.html
-      console.log('Animation complete, navigating...');
       navigateToWeb();
       
     } catch (error) {
       console.error('Animation error:', error);
-      // Fallback navigation
       setTimeout(() => {
         navigateToWeb();
       }, 2000);
     }
   }
 
-  // Start animation after a short delay
   setTimeout(runAnimation, 700);
-
-  // Ensure navigation happens even if animation fails
   setTimeout(() => {
     if (window.location.pathname.includes('index.html') || window.location.pathname.endsWith('/')) {
       navigateToWeb();
